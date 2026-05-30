@@ -1,14 +1,17 @@
 #!/bin/bash
-#Can Ekizoğlu
+#Can EKİZOĞLU
 #2420191008
-
+#1. Docker Temelleri (https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=xr4tN64NZL)
+#2. Siber Güvenlikte Linux İşletim Sistemleri (https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=xr4tN6KGgV)
+#3. Linux Bash Script Eğitimi (https://credsverse.com/credentials/0b0a67b3-56fc-402a-bf73-0a84f5d9488a)
 
 #"report.log" dosyası oluşturur, ISO formatında tarih ve saat hem ekrana hem de dosyaya yazdırılır. 
-echo "$(date -Iseconds)" > report.log 
+echo "$(date -Iseconds | awk -F "T" '{print $1 , "-" , $2}' )" > report.log 
 
-#Sistem bilgileri çekilir.
+#İşletim sistemi kontrolü sağlamak için.
 OS=$(uname)
 
+#Linux sistemini kontrol eder ve belirlenen bilgileri 'report.log' dosyasına yazar.
 if [[ "$OS" == *"Linux"* ]]; then
 	echo "---CPU bilgileri---">> report.log
 	lscpu | grep "Model name:" | awk -F ": *" '{print "Model ismi: "$2}'>>report.log
@@ -30,6 +33,7 @@ if [[ "$OS" == *"Linux"* ]]; then
 	sudo fdisk -l | grep "^/dev/sda" | awk '{print "Disk boyutu: "$6}'>>report.log
 	echo "---MAC adresi---">> report.log
 	ifconfig | grep "ether" | awk '{print "Mac adresi: " $2}'>>report.log
+#Windows sistemini kontrol eder ve belirlenen bilgileri 'report.log' dosyasına yazar.
 elif [[ "$OS" == *"MINGW"* ]]; then
 	echo "---CPU bilgileri---">>report.log
 	echo "İşlemci ismi: ">>report.log
@@ -67,6 +71,7 @@ elif [[ "$OS" == *"MINGW"* ]]; then
 	wmic diskdrive get Size | grep -v "Size"| grep . >>report.log
 	echo "---MAC adresi---">> report.log
 	getmac | grep "Tcpip" | head -n 1 | awk '{print $1}'>>report.log
+#Linux ve Windows dışındaki işletim sistemlerinin kontrolünü sağlamak için.
 else 
 	echo "
 ------------------------------
@@ -75,8 +80,14 @@ else
 
 fi
 
+#Kullanıcıdan 'report.log' dosyasını şifrelemesi için parola istenir ve 'PAROLA' değişkenine atanır.
 read -sp "Dosya parolası belirleyiniz: " PAROLA
 
+#'PAROLA' değişkeni GPG ile şifrelemek için kullanılır.
 gpg --batch --yes --passphrase "$PAROLA" --symmetric --cipher-algo AES256 report.log
 
-rm report.log
+#'report.log' dosyası kaldırılır. 'shred -u' komutu daha iyi bir alternatiftir ama her sistemde çalışmaz.
+rm report.log 
+
+#Sistem belleğinde 'PAROLA' değişkeni tamamen silinir.
+unset PAROLA
