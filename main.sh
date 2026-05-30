@@ -2,9 +2,6 @@
 #Can Ekizoğlu
 #2420191008
 
-sudo -v
-
-read -sp "Dosya parolası belirleyiniz: " PAROLA
 
 #"report.log" dosyası oluşturur, ISO formatında tarih ve saat hem ekrana hem de dosyaya yazdırılır. 
 echo "$(date -Iseconds)" > report.log 
@@ -77,6 +74,8 @@ else
 ------------------------------"
 
 fi
+
+read -sp "Dosya parolası belirleyiniz: " PAROLA
 
 gpg --batch --yes --passphrase "$PAROLA" --symmetric --cipher-algo AES256 report.log
 
