@@ -24,10 +24,10 @@ if [[ "$OS" == *"Linux"* ]]; then
 	sudo dmidecode -t baseboard | grep -E "Serial"| awk -F ": " '{print "Islemci seri numarası: " $2}'>> report.log
 	sudo dmidecode -t system | grep -E "UUID"| awk -F ": " '{print "UUID: " $2}'>> report.log
 	echo "---RAM bilgileri---">> report.log
-	sudo dmidecode -t memory | grep "Size:" | head -n 1 |awk -F ": " '{print "Ram tipi: " $2}'>>report.log
-	sudo dmidecode -t memory | grep "Manufacturer:" | head -n 1 |awk -F ": " '{print "Ram tipi: " $2}'>>report.log
-	sudo dmidecode -t memory | grep "Part Number:" | head -n 1 |awk -F ": " '{print "Ram tipi: " $2}'>>report.log
-	sudo dmidecode -t memory | grep "Serial Number:" | head -n 1 |awk -F ": " '{print "Ram tipi: " $2}'>>report.log
+	sudo dmidecode -t memory | grep "Size:" | head -n 1 |awk -F ": " '{print "Ram boyutu: " $2}'>>report.log
+	sudo dmidecode -t memory | grep "Manufacturer:" | head -n 1 |awk -F ": " '{print "Ram üreticisi: " $2}'>>report.log
+	sudo dmidecode -t memory | grep "Part Number:" | head -n 1 |awk -F ": " '{print "Ram part numarası: " $2}'>>report.log
+	sudo dmidecode -t memory | grep "Serial Number:" | head -n 1 |awk -F ": " '{print "Ram seri numarası: " $2}'>>report.log
 	sudo dmidecode -t memory | grep "Maximum Capacity:" | awk -F ": " '{print "Ram kapasitesi: " $2}'>>report.log
 	sudo dmidecode -t memory | grep "Type: D" | head -n 1 |awk -F ": " '{print "Ram tipi: " $2}'>>report.log
 	sudo dmidecode -t memory | grep "Number Of Devices: " | awk -F ": " '{print "Ram sayısı: " $2}'>>report.log
